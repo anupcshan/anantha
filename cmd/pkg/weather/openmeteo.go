@@ -54,7 +54,14 @@ func getCoordinatesFromPostalCode(postalCode string) (Coordinates, error) {
 		nominatimBaseURL, url.QueryEscape(postalCode))
 
 	client := &http.Client{Timeout: 10 * time.Second}
-	resp, err := client.Get(queryURL)
+	req, err := http.NewRequest(http.MethodGet, queryURL, nil)
+	if err != nil {
+		return Coordinates{}, fmt.Errorf("failed to build geocoding request: %w", err)
+	}
+	// Nominatim rejects requests with Go's default User-Agent. Its usage
+	// policy requires one that identifies the application and contact details.
+	req.Header.Set("User-Agent", "anantha/1.0 (https://github.com/anupcshan/anantha)")
+	resp, err := client.Do(req)
 	if err != nil {
 		return Coordinates{}, fmt.Errorf("failed to fetch coordinates: %w", err)
 	}

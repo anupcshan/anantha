@@ -23,10 +23,9 @@ func GetWeatherDataByPostalCode(postalCode string) (*OpenMeteoResponse, error) {
 	return FetchWeatherByPostalCode(postalCode)
 }
 
-// GetPrecipitationProbability returns formatted precipitation probability (0-10)
-// based on the maximum precipitation probability
+// GetPrecipitationProbability returns the precipitation probability percentage (0-100)
 func GetPrecipitationProbability(maxPrecipitationProbability int) int {
-	return maxPrecipitationProbability / 10
+	return maxPrecipitationProbability
 }
 
 // GetForecastDataByPostalCode returns formatted forecast data for all days for a specific postal code
